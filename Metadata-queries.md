@@ -52,13 +52,13 @@ Enumeration that gives the correct mime types for the various SDMX metadata form
 
 ```javascript
 var MetadataFormat = require("sdmx-rest").metadata.MetadataFormat;
-var requestOptions = {headers: {accept: MetadataFormat.SDMX_ML_2_1_STRUCTURE}}
+var requestOptions = {headers: {accept: MetadataFormat.SDMX_ML_2_1_STRUCTURE}};
 ```
 
 It is merely a convenience to avoid typos and you can of course pass the desired mime type directly, so the code below will give the same result as the one above.
 
 ```javascript
-var requestOptions = {headers: {accept: "application/vnd.sdmx.structure+xml;version=2.1"}}
+var requestOptions = {headers: {accept: "application/vnd.sdmx.structure+xml;version=2.1"}};
 ```
 
 ## metadata.MetadataReferences
