@@ -32,5 +32,5 @@ An error will be thrown in case:
 
 ## Predefined services
 
-The following services have been predefined in the application:
+The following services have been predefined in the library:
 - `ECB`: The [web service provided by the European Central Bank](https://sdw-wsrest.ecb.europa.eu/), which offers programmatic access to the statistical data and metadata disseminated via the [ECB Statistical Data Warehouse](https://sdw.ecb.europa.eu/)
