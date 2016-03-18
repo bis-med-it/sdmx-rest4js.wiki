@@ -48,7 +48,7 @@ sdmxrest.getMetadataQuery({resource: "datastructure", agency: "IMF", detail: "al
 
 ## metadata.MetadataFormat
 
-Enumeration that gives the correct mime types for the various SDMX metadata formats.
+Enumeration that gives the correct mime types for the SDMX metadata formats (only one at the moment, but SDMX-JSON for structural metadata should be around the corner).
 
 ```javascript
 var MetadataFormat = require("sdmx-rest").metadata.MetadataFormat;
