@@ -11,7 +11,7 @@ If it is an Object, the expected properties are:
 - `url` - the entry point of the SDMX 2.1 RESTful web service
 - `id` (optional) - an identifier for the web service
 - `name` (optional) - a label for the web service
-- `api` (optional) - the version of the SDMX 2.1 RESTful API offered by the service (default: sdmx-rest-v1.1.0)
+- `api` (optional) - the version of the SDMX 2.1 RESTful API offered by the service (default: `sdmx-rest-v1.1.0`)
 
 ### Examples
 
