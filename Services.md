@@ -1,0 +1,36 @@
+## `getServices(parameters)`
+
+### Overview
+This function allows to get access to a provider of SDMX 2.1 RESTful web services.
+
+It takes either a `String` or an `Object` as parameter.
+
+If it is a String, it must be the identifier of a predefined service (see the list below). 
+
+If it is an Object, the expected properties are:
+- `url` - the entry point of the SDMX 2.1 RESTful web service
+- `id` (optional) - an identifier for the web service
+- `name` (optional) - a label for the web service
+- `api` (optional) - the version of the SDMX 2.1 RESTful API offered by the service (default: sdmx-rest-v1.1.0)
+
+### Examples
+
+Get a predefined services:
+```javascript
+sdmxrest.getService("ECB");
+```
+
+In case the service to be accessed is not yet predefined, an object with the information necessary to create the service can be passed as parameter:
+```javascript
+sdmxrest.getService({url: "http://ws-entry-point"});
+```
+
+### Error handling
+An error will be thrown in case: 
+- a string is supplied and it is not the ID of a predefined service
+- an object is supplied and it does not contain a valid *url* property.
+
+## Predefined services
+
+The following services have been predefined in the application:
+- `ECB`: The [web service provided by the European Central Bank](https://sdw-wsrest.ecb.europa.eu/), which offers programmatic access to the statistical data and metadata disseminated via the [ECB Statistical Data Warehouse](https://sdw.ecb.europa.eu/)
