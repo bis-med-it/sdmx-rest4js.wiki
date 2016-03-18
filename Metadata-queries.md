@@ -63,4 +63,30 @@ var requestOptions = {headers: {accept: "application/vnd.sdmx.structure+xml;vers
 
 ## metadata.MetadataReferences
 
+Enumeration that lists the allowed values for the metadata queries' references parameter.
+
+```javascript
+var MetadataReferences = require("sdmx-rest").metadata.MetadataReferences;
+sdmxrest.getMetadataQuery({resource: "codelist", id: "CL_FREQ", references: MetadataReferences.PARENTS});
+```
+
+It is merely a convenience to avoid typos and you can of course pass the desired references directly, so the code below will give the same result as the one above.
+
+```javascript
+sdmxrest.getMetadataQuery({resource: "codelist", id: "CL_FREQ", references: "parents"});
+```
+
 ## metadata.MetadataType
+
+Enumeration that lists the allowed values for the metadata queries' resource parameter.
+
+```javascript
+var MetadataType = require("sdmx-rest").metadata.MetadataType;
+sdmxrest.getMetadataQuery({resource: MetadataType.CODELIST, id: "CL_FREQ"});
+```
+
+It is merely a convenience to avoid typos and you can of course pass the desired resource directly, so the code below will give the same result as the one above.
+
+```javascript
+sdmxrest.getMetadataQuery({resource: "codelist", id: "CL_FREQ"});
+```
