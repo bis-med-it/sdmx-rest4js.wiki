@@ -15,7 +15,7 @@ If it is an Object, the expected properties are:
 
 ### Examples
 
-Get a predefined services:
+Get a predefined service:
 ```javascript
 sdmxrest.getService("ECB");
 ```
