@@ -5,7 +5,7 @@ This function allows to get the SDMX 2.1 RESTful URL representing the query to b
 
 It takes a query and a service as parameter:
 - `query` - the [data](https://github.com/sosna/sdmx-rest4js/wiki/Data-queries) or [metadata](https://github.com/sosna/sdmx-rest4js/wiki/Metadata-queries) query to be executed
-- `service` (optional) - the [service](https://github.com/sosna/sdmx-rest4js/wiki/Services) against which the query should be executed
+- `service` - the [service](https://github.com/sosna/sdmx-rest4js/wiki/Services) against which the query should be executed
 
 ### Examples
 
