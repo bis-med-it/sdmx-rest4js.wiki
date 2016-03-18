@@ -5,7 +5,7 @@ This function allows to get access to a provider of SDMX 2.1 RESTful web service
 
 It takes either a `String` or an `Object` as parameter.
 
-If it is a String, it must be the identifier of a predefined service (see the list below). 
+If it is a String, it must be the identifier of a predefined service (see the list [below](https://github.com/sosna/sdmx-rest4js/wiki/Services#predefined-services)). 
 
 If it is an Object, the expected properties are:
 - `url` - the entry point of the SDMX 2.1 RESTful web service
