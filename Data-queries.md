@@ -5,16 +5,16 @@ This function allows to build an SDMX 2.1 RESTful data query.
 
 It takes an `Object` as parameter and the expected properties are:
 - `flow` - the id of the dataflow of the data to be returned
-- `key` (optional) - the key of the data to be returned (default: all)
-- `provider` (optional) - the String provider of the data to be returned (default: all)
+- `key` (optional) - the key of the data to be returned (default: `all`)
+- `provider` (optional) - the String provider of the data to be returned (default: `all`)
 - `start` (optional) - the start period for which data should be returned
 - `end` (optional) - the end period for which data should be returned
 - `updatedAfter` (optional) - a timestamp that instructs the service to return what has changed since then 
 - `firstNObs` (optional) - the number of observations to be returned, starting from the first observation
 - `lastNObs` (optional) - the number of observations to be returned, starting from the last observation
-- `obsDimension` (optional) - the ID of the dimension to be attached at the observation level (default: *TIME_PERIOD*)
-- `detail` (optional) - the desired amount of information to be returned (default: full)
-- `history` (optional) - Whether previous versions of the data should be returned (default: false)
+- `obsDimension` (optional) - the ID of the dimension to be attached at the observation level (default: `TIME_PERIOD`)
+- `detail` (optional) - the desired amount of information to be returned (default: `full`)
+- `history` (optional) - Whether previous versions of the data should be returned (default: `false`)
 
 For additional information regarding these parameters and their allowed values, see the [SDMX RESTful specification](https://github.com/sdmx-twg/sdmx-rest/blob/master/v2_1/ws/rest/docs/4_4_data_queries.md#parameters).
 
@@ -62,7 +62,7 @@ sdmxrest.getDataQuery({flow: "EXR", detail: "dataonly"});
 
 ## data.DataFormat
 
-Enumeration that gives the correct mime types for the various SDMX formats.
+Enumeration that gives the correct mime types for the various SDMX data formats.
 
 ```javascript
 var DataFormat = require("sdmx-rest").data.DataFormat;
