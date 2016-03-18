@@ -23,7 +23,7 @@ sdmxrest.getMetadataQuery({resource: "codelist", agency: "ECB"});
 
 Create a query for the BOP data structure maintained by the IMF, along with all the codelists and concepts used in the data structure:
 ```javascript
-sdmxrest.getMetadataQuery({resource: "datastructure", agency: "IMF", references: "descendants"});
+sdmxrest.getMetadataQuery({resource: "datastructure", agency: "IMF", id: "BOP", references: "descendants"});
 ```
 
 ### Error handling
