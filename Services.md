@@ -34,3 +34,6 @@ An error will be thrown in case:
 
 The following services have been predefined in the library:
 - `ECB`: The [web service provided by the European Central Bank](https://sdw-wsrest.ecb.europa.eu/), which offers programmatic access to the statistical data and metadata disseminated via the [ECB Statistical Data Warehouse](https://sdw.ecb.europa.eu/)
+- `EUROSTAT`: Eurostat offers [programmatic access to Eurostat data](http://ec.europa.eu/eurostat/web/sdmx-web-services/rest-sdmx-2.1), with the possibility to get a complete list of publicly available datasets, detail the complete structure definition of a given dataset and download a subset of a given dataset or a full dataset.
+- `OECD`: The Organisation for Economic Co-operation and Development has an [application programming interface (API)](https://data.oecd.org/api/) that provides access to datasets in the catalogue of OECD databases.
+- `SDMXGR`: All the metadata maintained in the SDMX Global Registry (SDMX cross-domain concepts and codelists, Global Data Structure Definitions, etc.) can be retrieved using the [Registry RESTful web service](https://registry.sdmx.org/webservices.html).
