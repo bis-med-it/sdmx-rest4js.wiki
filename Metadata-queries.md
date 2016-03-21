@@ -36,7 +36,7 @@ An error will be thrown in case:
 Enumeration that list the allowed values for the metadata queries' detail property.
 
 ```javascript
-var MetadataDetail = require("sdmx-rest").metadata.MetadataDetail ;
+var MetadataDetail = require("sdmx-rest").metadata.MetadataDetail;
 sdmxrest.getMetadataQuery({resource: "datastructure", agency: "IMF", detail: MetadataDetail.ALL_STUBS});
 ```
 
