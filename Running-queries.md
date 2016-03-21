@@ -13,15 +13,16 @@ It takes a query, a service and HTTP options as parameter:
 
 Executes the supplied query against the supplied service:
 ```javascript
-sdmxrest.request({flow: 'EXR', key: 'A.CHF.EUR.SP00.A'}, 'ECB')
+sdmxrest.request({flow: "EXR", key: "A.CHF.EUR.SP00.A"}, "ECB")
      .then(function(data) {console.log(data);})
      .catch(function(error) {console.log(error);});
 ```
 
 Executes the supplied query against the supplied service, setting the desired value for the HTTP accept and accept-encoding headers:
 ```javascript
-sdmxrest.request({flow: 'EXR', key: 'A.CHF.EUR.SP00.A'}, 'ECB',
-     {headers: {accept: DataFormat.SDMX_JSON, accept-encoding: "gzip"}})
+var DataFormat = require("sdmx-rest").data.DataFormat;
+sdmxrest.request({flow: "EXR", key: "A.CHF.EUR.SP00.A"}, "ECB",
+     {headers: {accept: DataFormat.SDMX_JSON, "accept-encoding": "gzip"}})
      .then(function(data) {console.log(data);})
      .catch(function(error) {console.log(error);});
 ```
