@@ -30,6 +30,11 @@ Create a query for EXR data, matching values A and Q for the 1st dimension, any 
 sdmxrest.getDataQuery({flow: "EXR", key: "A+Q..EUR.SP00.A"})
 ```
 
+It's also possible to create the same query using arrays for the key. This is useful in case you want to pass the values from an HTML Select element for example:
+```javascript
+sdmxrest.getDataQuery({flow: "EXR", key: [["A", "Q"], "", "EUR", "SP00", "A"]})
+```
+
 Create a query for the last observation of the EXR data matching the supplied key:
 ```javascript
 sdmxrest.getDataQuery({flow: "EXR", key: "A.CHF.EUR.SP00.A", lastNObs: 1})
