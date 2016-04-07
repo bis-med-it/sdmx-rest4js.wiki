@@ -35,7 +35,7 @@ sdmxrest.request({flow: "EXR", key: "A.CHF.EUR.SP00.A"}, "ECB",
 
 Fetches the supplied URL:
 ```javascript
-sdmxrest.request("http://sdw-wsrest.ecb.europa.eu/service/data/EXR")
+sdmxrest.request("http://sdw-wsrest.ecb.europa.eu/service/data/EXR/A.CHF.EUR.SP00.A")
      .then(function(data) {console.log(data);})
      .catch(function(error) {console.log(error);});
 ```
@@ -43,7 +43,7 @@ sdmxrest.request("http://sdw-wsrest.ecb.europa.eu/service/data/EXR")
 Fetches the supplied URL, asking the service to return a compressed SDMX-JSON message:
 ```javascript
 var DataFormat = require("sdmx-rest").data.DataFormat;
-sdmxrest.request("http://sdw-wsrest.ecb.europa.eu/service/data/EXR",
+sdmxrest.request("http://sdw-wsrest.ecb.europa.eu/service/data/EXR/A.CHF.EUR.SP00.A",
      {headers: {accept: DataFormat.SDMX_JSON, accept-encoding: "gzip"}})
      .then(function(data) {console.log(data);})
      .catch(function(error) {console.log(error);});
