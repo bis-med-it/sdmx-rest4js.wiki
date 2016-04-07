@@ -3,10 +3,16 @@
 ### Overview
 This function executes the supplied query against the supplied service and returns a Promise.
 
-It takes a query, a service and HTTP options as parameter:
-- `query` - the [data](https://github.com/sosna/sdmx-rest4js/wiki/Data-queries) or [metadata](https://github.com/sosna/sdmx-rest4js/wiki/Metadata-queries) query to be executed
-- `service` - the [service](https://github.com/sosna/sdmx-rest4js/wiki/Services) against which the query should be executed
-- `options` (optional) - additional options for the request, from the [whatwg fetch specification](https://fetch.spec.whatwg.org/)
+There are two different ways to call this method.
+
+- The method can accept a query, a service and HTTP options as parameters:
+  - `query` - the [data](https://github.com/sosna/sdmx-rest4js/wiki/Data-queries) or [metadata](https://github.com/sosna/sdmx-rest4js/wiki/Metadata-queries) query to be executed
+  - `service` - the [service](https://github.com/sosna/sdmx-rest4js/wiki/Services) against which the query should be executed
+  - `options` (optional) - additional options for the request, from the [whatwg fetch specification](https://fetch.spec.whatwg.org/)
+
+- Alternatively, it can accept a string representing an SDMX 2.1 RESTful URL, and HTTP options as parameters:
+  - `url` - a string representing the SDMX 2.1 RESTful URL to be executed
+  - `options` (optional) - additional options for the request, from the [whatwg fetch specification](https://fetch.spec.whatwg.org/)
 
 
 ### Examples
@@ -23,6 +29,22 @@ Executes the supplied query against the supplied service, setting the desired va
 var DataFormat = require("sdmx-rest").data.DataFormat;
 sdmxrest.request({flow: "EXR", key: "A.CHF.EUR.SP00.A"}, "ECB",
      {headers: {accept: DataFormat.SDMX_JSON, "accept-encoding": "gzip"}})
+     .then(function(data) {console.log(data);})
+     .catch(function(error) {console.log(error);});
+```
+
+Fetches the supplied URL:
+```javascript
+sdmxrest.request("http://sdw-wsrest.ecb.europa.eu/service/data/EXR")
+     .then(function(data) {console.log(data);})
+     .catch(function(error) {console.log(error);});
+```
+
+Fetches the supplied URL, asking the service to return a compressed SDMX-JSON message:
+```javascript
+var DataFormat = require("sdmx-rest").data.DataFormat;
+sdmxrest.request("http://sdw-wsrest.ecb.europa.eu/service/data/EXR",
+     {headers: {accept: DataFormat.SDMX_JSON, accept-encoding: "gzip"}})
      .then(function(data) {console.log(data);})
      .catch(function(error) {console.log(error);});
 ```
