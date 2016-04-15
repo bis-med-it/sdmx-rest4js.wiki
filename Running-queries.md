@@ -7,7 +7,7 @@ This function executes the supplied query against the supplied service and retur
 The method accepts a query, a service and HTTP options as parameters:
   - `query` - the [data](https://github.com/sosna/sdmx-rest4js/wiki/Data-queries) or [metadata](https://github.com/sosna/sdmx-rest4js/wiki/Metadata-queries) query to be executed
   - `service` - the [service](https://github.com/sosna/sdmx-rest4js/wiki/Services) against which the query should be executed
-  - `options` (optional) - additional options for the request, from the [whatwg fetch specification](https://fetch.spec.whatwg.org/)
+  - `options` (optional) - additional options for the request, from the [whatwg fetch specification](https://github.github.io/fetch/)
 
 ### Examples
 
