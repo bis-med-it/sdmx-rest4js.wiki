@@ -12,7 +12,7 @@ It takes an `Object` as parameter and the expected properties are:
 - `detail` (optional) - the desired amount of information to be returned (default: `full`)
 - `references` (optional) - whether to return the artefacts referenced by, or that use, the metadata to be returned  (default: `none`)
 
-For additional information regarding these parameters and their allowed values, see the [SDMX RESTful specification](https://github.com/sdmx-twg/sdmx-rest/blob/master/v2_1/ws/rest/docs/4_3_metadata_queries.md).
+For additional information regarding these parameters and their allowed values, see the [SDMX RESTful specification](https://github.com/sdmx-twg/sdmx-rest/blob/master/v2_1/ws/rest/docs/4_3_structural_queries.md).
 
 ### Examples
 
