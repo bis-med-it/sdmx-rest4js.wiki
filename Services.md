@@ -38,3 +38,8 @@ The following services have been predefined in the library:
 - `OECD` or `OECD_S`: The Organisation for Economic Co-operation and Development has an [application programming interface (API)](https://data.oecd.org/api/) that provides access to datasets in the catalogue of OECD databases. Use `OECD_S` in case you require secure access over **https**.
 - `SDMXGR` or  or `SDMXGR_S`: All the metadata maintained in the SDMX Global Registry (SDMX cross-domain concepts and codelists, Global Data Structure Definitions, etc.) can be retrieved using the [Registry RESTful web service](https://registry.sdmx.org/webservices.html). Use `SDMXGR_S` in case you require secure access over **https**.
 - `WB`: The [World Bank provides access](https://wits.worldbank.org/) to international merchandise trade, tariff and non-tariff measures data via an SDMX RESTful API.
+
+It is possible to get the list of supported services using the `services` array:
+```javascript
+sdmxrest.services
+```
