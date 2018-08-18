@@ -1,4 +1,4 @@
-## `getServices(parameters)`
+## `getService(parameters)`
 
 ### Overview
 This function allows to get access to a provider of SDMX 2.1 RESTful web services.
