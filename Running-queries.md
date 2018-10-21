@@ -1,8 +1,8 @@
-## `request(Query, Service, Options)`
+## `request(Query, Service, Options)` and `request2(Query, Service, Options)`
 
 ### Overview
 
-This function executes the supplied query against the supplied service and returns a Promise.
+This function executes the supplied query against the supplied service and returns a Promise. When using `request`, the promise returns the response body. When using `request2`, the full HTTP response (i.e. with status and headers in addition to the body) is returned.
 
 The method accepts a query, a service and HTTP options as parameters:
   - `query` - the [data](https://github.com/sosna/sdmx-rest4js/wiki/Data-queries) or [metadata](https://github.com/sosna/sdmx-rest4js/wiki/Metadata-queries) query to be executed
@@ -18,6 +18,17 @@ sdmxrest.request({flow: "EXR", key: "A.CHF.EUR.SP00.A"}, "ECB")
      .catch(function(error) {console.log(error);});
 ```
 
+When using request2, it is recommended to check the response status first. The [fetch specification](https://github.com/github/fetch#response-metadata) describes in details how responses should be processed, but, in a nutshell, it offers properties such as `status` and `headers`, as well as extraction methods such as `json()` or `text()` to retrieve the response body's content.
+
+```javascript
+sdmxrest.request2({flow: "EXR", key: "A.CHF.EUR.SP00.A"}, "ECB")
+     .then(function(response) {
+          if (response.status == 200) {
+               console.log(response.text());
+          }
+     });
+```
+
 Executes the supplied query against the supplied service, setting the desired value for the HTTP accept and accept-encoding headers:
 ```javascript
 var DataFormat = require("sdmx-rest").data.DataFormat;
@@ -28,14 +39,16 @@ sdmxrest.request({flow: "EXR", key: "A.CHF.EUR.SP00.A"}, "ECB",
 ```
 
 ### Error handling
-An error will be thrown in case:
+When using `request`, an error will be thrown in case:
 - the query and/or the service are not valid
 - the supplied service returned an error when executing the query
 
-## `request(Url, Options)`
+When using `request2`, it is up to the caller to check the response status to see whether the request was successful.
+
+## `request(Url, Options)` and `request2(Url, Options)`
 
 ### Overview
-This function fetches the supplied URL and returns a Promise.
+This function fetches the supplied URL and returns a Promise. When using `request`, the promise returns the response body. When using `request2`, the full HTTP response (i.e. with status and headers in addition to the body) is returned.
 
 - The method accepts a string representing an SDMX 2.1 RESTful URL, and HTTP options as parameters:
   - `url` - a string representing the SDMX 2.1 RESTful URL to be executed
@@ -60,4 +73,6 @@ sdmxrest.request("http://sdw-wsrest.ecb.europa.eu/service/data/EXR/A.CHF.EUR.SP0
 ```
 
 ### Error handling
-An error will be thrown in case the supplied service returned an error when executing the query
+When using `request`, an error will be thrown in case the supplied service returned an error when executing the query.
+
+When using `request2`, it is up to the caller to check the response status to see whether the request was successful.
