@@ -76,3 +76,9 @@ sdmxrest.request("http://sdw-wsrest.ecb.europa.eu/service/data/EXR/A.CHF.EUR.SP0
 When using `request`, an error will be thrown in case the supplied service returned an error when executing the query.
 
 When using `request2`, it is up to the caller to check the response status to see whether the request was successful.
+
+## Should I use `request` or `request2`?
+Still **undecided between `request` and `request2`**?
+
+Use `request` if all you care about is the SDMX content of the message. `sdmx-rest4js` will extract the content from the HTTP response and will handle any error for you. If however, you want to know more about the communication with the service provider (e.g. HTTP response headers, status, etc.), use `request2` instead.
+
