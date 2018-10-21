@@ -7,7 +7,7 @@ This function executes the supplied query against the supplied service and retur
 The method accepts a query, a service and HTTP options as parameters:
   - `query` - the [data](https://github.com/sosna/sdmx-rest4js/wiki/Data-queries) or [metadata](https://github.com/sosna/sdmx-rest4js/wiki/Metadata-queries) query to be executed
   - `service` - the [service](https://github.com/sosna/sdmx-rest4js/wiki/Services) against which the query should be executed
-  - `options` (optional) - additional options for the request, from the [whatwg fetch specification](https://github.github.io/fetch/)
+  - `options` (optional) - additional options for the request (cf. the [whatwg fetch specification](https://fetch.spec.whatwg.org/))
 
 ### Examples
 
@@ -52,7 +52,7 @@ This function fetches the supplied URL and returns a Promise. When using `reques
 
 - The method accepts a string representing an SDMX 2.1 RESTful URL, and HTTP options as parameters:
   - `url` - a string representing the SDMX 2.1 RESTful URL to be executed
-  - `options` (optional) - additional options for the request, from the [whatwg fetch specification](https://fetch.spec.whatwg.org/)
+  - `options` (optional) - additional options for the request (cf. the [whatwg fetch specification](https://fetch.spec.whatwg.org/))
 
 ### Examples
 
@@ -80,5 +80,7 @@ When using `request2`, it is up to the caller to check the response status to se
 ## Should I use `request` or `request2`?
 Still **undecided between `request` and `request2`**?
 
-Use `request` if all you care about is the SDMX content of the message. `sdmx-rest4js` will extract the content from the HTTP response and will handle any error for you. If however, you want to know more about the communication with the service provider (e.g. HTTP response headers, status, etc.), use `request2` instead.
+Use `request` if all you care about is the SDMX content of the message. `sdmx-rest4js` will extract the content from the HTTP response and will handle any error for you. 
+
+If however, you want to know more about the communication with the service provider (e.g. HTTP response headers, status, etc.), use `request2` instead.
 
