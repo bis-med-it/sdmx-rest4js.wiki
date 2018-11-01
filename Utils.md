@@ -14,6 +14,15 @@ var ApiVersion = require("sdmx-rest").utils.ApiVersion;
 var service = sdmxrest.getService({url: "http://ws-entry-point/", api: "v1.0.1"});
 ```
 
+## `utils.ApiResources`
+
+Enumeration that lists the valid resources for each version of the [SDMX RESTful API](https://github.com/sdmx-twg/sdmx-rest/releases).
+
+```javascript
+var ApiResources = require("sdmx-rest").utils.ApiResources;
+var resources = ApiResources.v1_0_1;
+```
+
 ## `utils.SdmxPatterns`
 
 List of various regular expressions defined in the schemas of the [SDMX RESTful API](https://github.com/sdmx-twg/sdmx-rest/). These can be useful in case you need to validate some SDMX resources.
