@@ -22,11 +22,13 @@ When using request2, it is recommended to check the response status first. The [
 
 ```javascript
 sdmxrest.request2({flow: "EXR", key: "A.CHF.EUR.SP00.A"}, "ECB")
-     .then(function(response) {
-          if (response.status == 200) {
-               console.log(response.text());
-          }
-     });
+  .then(function(response) {
+    return response.json()
+  }).then(function(body) {
+    console.log(body)
+  }).catch(function(ex) {
+    console.log('parsing failed', ex)
+  })
 ```
 
 Executes the supplied query against the supplied service, setting the desired value for the HTTP accept and accept-encoding headers:
