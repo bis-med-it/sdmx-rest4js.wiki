@@ -86,3 +86,20 @@ Use `request` if all you care about is the SDMX content of the message. `sdmx-re
 
 If however, you want to know more about the communication with the service provider (e.g. HTTP response headers, status, etc.), use `request2` instead.
 
+## Can I check the status of a request when using `request2`?
+
+When using `request`, the status of the response is checked before the response's body gets returned to the caller. This does not happen when using `request2`, i.e. no check is performed and it is up to the caller to check whether the request was successful. The function `checkStatus` can be used by a client to perform (part of) these validity checks. `checkStatus` throws an exception in case of errors and therefore, it's good to finish the call with a `catch` block.
+
+```javascript
+var sdmxrest = require("sdmx-rest");
+var query = sdmxrest.getDataQuery({flow: "EXR", key: "A.CHF.EUR.SP00.A"});
+sdmxrest.request2(query, "ECB")
+  .then(function(response) {
+    sdmxrest.checkStatus(query, response);
+    return response.json();
+  }).then(function(body) {
+    console.log(body);
+  }).catch(function(ex) {
+    console.log('parsing failed', ex);
+  })
+```
