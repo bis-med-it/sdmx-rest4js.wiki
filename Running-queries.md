@@ -109,7 +109,7 @@ sdmxrest.request2(query, "ECB")
 - One of the supported SDMX formats;
 - In line with what has been requested using the HTTP Accept header.
 
-```
+```javascript
 var sdmxrest = require("sdmx-rest");
 var query = sdmxrest.getDataQuery({flow: "EXR", key: "A.CHF.EUR.SP00.A"});
 var fmt = "application/vnd.sdmx.data+json;version=1.0.0";
