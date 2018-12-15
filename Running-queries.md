@@ -103,3 +103,23 @@ sdmxrest.request2(query, "ECB")
     console.log('parsing failed', ex);
   })
 ```
+
+## Can I check the returned format when using `request2`?
+`checkMediaType` allows to verify that the response format is:
+- One of the supported SDMX formats;
+- In line with what has been requested using the HTTP Accept header.
+
+```
+var sdmxrest = require("sdmx-rest");
+var query = sdmxrest.getDataQuery({flow: "EXR", key: "A.CHF.EUR.SP00.A"});
+var fmt = "application/vnd.sdmx.data+json;version=1.0.0";
+sdmxrest.request2(query, "ECB", {headers: {accept: fmt}})
+  .then(function(response) {
+    sdmxrest.checkMediaType(fmt, response);
+    return response.json();
+  }).then(function(body) {
+    console.log(body);
+  }).catch(function(ex) {
+    console.log('parsing failed', ex);
+  })
+```
