@@ -112,11 +112,11 @@ sdmxrest.request2(query, "ECB")
 ```javascript
 var sdmxrest = require("sdmx-rest");
 var query = sdmxrest.getDataQuery({flow: "EXR", key: "A.CHF.EUR.SP00.A"});
-var fmt = "application/vnd.sdmx.data+json;version=1.0.0";
+var fmt = "application/vnd.sdmx.genericdata+xml;version=2.1";
 sdmxrest.request2(query, "ECB", {headers: {accept: fmt}})
   .then(function(response) {
     sdmxrest.checkMediaType(fmt, response);
-    return response.json();
+    return response.text();
   }).then(function(body) {
     console.log(body);
   }).catch(function(ex) {
