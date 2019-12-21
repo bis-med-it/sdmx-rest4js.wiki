@@ -5,7 +5,7 @@
 This function executes the supplied query against the supplied service and returns a Promise. When using `request`, the promise returns the response body. When using `request2`, the full HTTP response (i.e. with status and headers in addition to the body) is returned.
 
 The method accepts a query, a service and HTTP options as parameters:
-  - `query` - the [data](https://github.com/sosna/sdmx-rest4js/wiki/Data-queries) or [metadata](https://github.com/sosna/sdmx-rest4js/wiki/Metadata-queries) query to be executed
+  - `query` - the query to be executed
   - `service` - the [service](https://github.com/sosna/sdmx-rest4js/wiki/Services) against which the query should be executed
   - `options` (optional) - additional options for the request (cf. the [whatwg fetch specification](https://fetch.spec.whatwg.org/))
 
