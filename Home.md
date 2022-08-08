@@ -1,12 +1,12 @@
-sdmx-rest4js allows to easily work with the [SDMX RESTful API](https://github.com/sdmx-twg/sdmx-rest) from a JavaScript application.
+sdmx-rest4js allows to create and execute [SDMX REST queries](https://github.com/sdmx-twg/sdmx-rest) using JavaScript.
 
-It allows to:
-- **Create [data queries](https://github.com/sosna/sdmx-rest4js/wiki/Data-queries)**, using `getDataQuery`
-- **Create [metadata queries](https://github.com/sosna/sdmx-rest4js/wiki/Metadata-queries)**, using `getMetadataQuery`
-- **Create [schema queries](https://github.com/sosna/sdmx-rest4js/wiki/Schema-queries)**, using `getSchemaQuery`
-- **Create [availability queries](https://github.com/sosna/sdmx-rest4js/wiki/Other-queries)**, using `getAvailabilityQuery`
-- **Get instances of SDMX RESTful [web services](https://github.com/sosna/sdmx-rest4js/wiki/Services)** against which queries can be executed, using `getService`
-- **[Execute a query](https://github.com/sosna/sdmx-rest4js/wiki/Running-queries) against a web service** using `request`
-- **Build SDMX RESTful [URLs](https://github.com/sosna/sdmx-rest4js/wiki/URLs)** representing queries to be executed against SDMX RESTful web services, using `getUrl`
+In a nutshell, you can:
+
+- Create [data](https://github.com/sosna/sdmx-rest4js/wiki/Data-queries), [metadata](https://github.com/sosna/sdmx-rest4js/wiki/Metadata-queries), [availability](https://github.com/sosna/sdmx-rest4js/wiki/Other-queries) and [schema](https://github.com/sosna/sdmx-rest4js.wiki.git) queries;
+- Access various [SDMX web services](https://github.com/sosna/sdmx-rest4js/wiki/Services), with the `getService` function;
+- [Execute a query](https://github.com/sosna/sdmx-rest4js/wiki/Running-queries) against a web service, with the `request` function;
+- Translate queries into [URLs](https://github.com/sosna/sdmx-rest4js/wiki/URLs), with the `getUrl` function. This is handy, in case you want to execute the query using, say, jQuery;
+
+This library is compliant with both SDMX 2.1 and SDMX 3.0.
 
 For additional information, please check the various pages on this wiki.
