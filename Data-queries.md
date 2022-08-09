@@ -18,7 +18,7 @@ It takes an `Object` as parameter and the expected properties are:
 - `detail` (optional) - the desired amount of information in the response (default: `full`)
 - `history` (optional) - Include previous versions of the data (default: `false`)
 
-An SDMX 2.1 data query can often be executed against an SDMX 3.0 service but this will throw an error under certain conditions. In case this happens, am SDMX 3.0 data query can be used instead.
+An SDMX 2.1 data query can often be executed against an SDMX 3.0 service but this will throw an error under certain conditions. In case this happens, an SDMX 3.0 data query can be used instead.
 
 ### Examples
 
