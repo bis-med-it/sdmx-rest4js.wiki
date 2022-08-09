@@ -40,13 +40,15 @@ The function throws an error when:
 
 The library offers shortcuts to the following services:
 
-- `BIS`: The Bank for International Settlements [provides access](https://stats.bis.org/api-doc/) to its statistical data and metadata.
-- `ECB` or `ECB_S`: The [service provided by the European Central Bank](https://sdw-wsrest.ecb.europa.eu/) offers programmatic access to its statistical data and metadata. Use `ECB_S` in case you need secure access over **https**.
-- `EUROSTAT`: Eurostat offers [programmatic access to Eurostat data](http://ec.europa.eu/eurostat/web/sdmx-web-services/rest-sdmx-2.1).
-- `OECD` or `OECD_S`: The OECD provides access to various of its [datasets](https://data.oecd.org/api/). Use `OECD_S` in case you need secure access over **https**.
-- `SDMXGR` or or `SDMXGR_S`: Access any metadata maintained in the [SDMX Global Registry](https://registry.sdmx.org/webservices.html). Use `SDMXGR_S` in case you need secure access over **https**.
-- `UNICEF`: UNICEF [offers public indicators](https://sdmx.data.unicef.org/webservice/data.html) on the state of children and women.
-- `WB`: The [World Bank provides access](https://wits.worldbank.org/) to international merchandise trade, tariff and non-tariff measures data.
+| ID         | Provider                                                                                                   | Comment                                                                       |
+| ---------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `BIS`      | [Bank for International Settlements](https://stats.bis.org/api-doc/)                                       |                                                                               |
+| `ECB_S`    | [European Central Bank](https://sdw-wsrest.ecb.europa.eu/help/)                                            | Use `ECB` in case you don't need access over **https** (not recommended!)     |
+| `EUROSTAT` | [European Statistical Office (Eurostat)](http://ec.europa.eu/eurostat/web/sdmx-web-services/rest-sdmx-2.1) | This channel does _not_ support https.                                        |
+| `OECD_S`   | [Organisation for Economic Co-operation and Development](https://data.oecd.org/api/)                       | Use `OECD` in case you don't need access over **https** (not recommended!).   |
+| `SDMXGR_S` | [SDMX Global Registry](https://registry.sdmx.org/)                                                         | Use `SDMXGR` in case you don't need access over **https** (not recommended!). |
+| `UNICEF`   | [UNICEF](https://sdmx.data.unicef.org/webservice/data.html)                                                |                                                                               |
+| `WB`       | [World Bank](https://wits.worldbank.org/)                                                                  |                                                                               |
 
 You can get the list of supported services via the `services` array:
 
