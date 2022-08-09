@@ -2,7 +2,7 @@
 
 ### Overview
 
-This function gives access to an SDMX REST service.
+This function creates a pointer to an SDMX REST service.
 
 It takes either a `String` or an `Object` as parameter.
 
