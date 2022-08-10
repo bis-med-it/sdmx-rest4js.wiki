@@ -14,11 +14,11 @@ It takes an `Object` as parameter and the expected properties are:
 - `updatedAfter` (optional) - returns only what has changed since the supplied timestamp
 - `firstNObs` (optional) - the number of observations to be returned, starting from the first observation
 - `lastNObs` (optional) - the number of observations to be returned, starting from the last observation
-- `obsDimension` (optional) - the dimension attached to the observations (default: `TIME_PERIOD`)
+- `obsDimension` (optional) - the dimension attached to the observations
 - `detail` (optional) - the desired amount of information in the response (default: `full`)
 - `history` (optional) - Include previous versions of the data (default: `false`)
 
-An SDMX 2.1 data query can often be executed against an SDMX 3.0 service but this will throw an error under certain conditions. In case this happens, an SDMX 3.0 data query can be used instead.
+For more information about these parameters, check the [SDMX specification](https://github.com/sdmx-twg/sdmx-rest/).
 
 ### Examples
 
@@ -65,6 +65,65 @@ The function throws an error if:
 
 - the mandatory flow is missing or
 - a value not compliant with the SDMX specification is supplied for any of the properties
+
+### Supported SDMX versions
+
+The function generates queries that are compatible with both the SDMX 2.1 and the SDMX 3.0 specifications. However, if you want to use the new features added in SDMX 3.0, you should use `getDataQuery2` instead.
+
+## `getDataQuery2(parameters)`
+
+### Overview
+
+This function allows to build an SDMX 3.0 data query.
+
+It takes an `Object` as parameter. The expected properties (all optional) are:
+
+- `context` - An SDMX URN-like identifier for the context (default: `*=*:*(*)`)
+- `key` - the "slices" of the cube to be returned, expressed as key (default: `*`)
+- `filters` - filters on component values
+- `updatedAfter` - returns only what has changed since the supplied timestamp
+- `firstNObs` - the number of observations to be returned, starting from the first observation
+- `lastNObs` - the number of observations to be returned, starting from the last observation
+- `obsDimension` - the dimension attached to the observations
+- `attributes` - the attributes to be returned (default: `dsd`)
+- `measures` - the measures to be returned (default: `all`)
+- `history` - Include previous versions of the data (default: `false`)
+
+For more information about these parameters, check the [SDMX specification](https://github.com/sdmx-twg/sdmx-rest/).
+
+### Examples
+
+Create a data query for any version of the CBS dataflow maintained by the BIS:
+
+```javascript
+sdmxrest.getDataQuery2({ context: "dataflow=BIS:CBS(*)" });
+```
+
+Create a data query for version 1.0 of the CBS dataflow maintained by the BIS. The data must be for Switzerland (CH), for any period greater or equal to 2022-01.
+
+```javascript
+sdmxrest.getDataQuery2({
+  context: "dataflow=BIS:CBS(1.0)",
+  filters: ["L_REP_CTY=CH", "TIME_PERIOD=ge:2022-01"],
+});
+```
+
+Create a query for EXR data, matching value A for the 1st dimension, any value for the 2nd dimension, EUR, SP00 and A for the 3rd, 4th and 5th dimensions respectively:
+
+```javascript
+sdmxrest.getDataQuery({
+  context: "dataflow=ECB:EXR(*)",
+  key: "A.*.EUR.SP00.A",
+});
+```
+
+### Error handling
+
+The function throws an error when a value not compliant with the SDMX specification is supplied for any of the properties.
+
+### Supported SDMX versions
+
+The function generates queries that are compatible with the SDMX 3.0 specification only. As such, it should not be used against a service that only supports earlier versions of the SDMX specification.
 
 ## data.DataDetail
 
