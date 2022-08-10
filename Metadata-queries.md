@@ -42,6 +42,10 @@ The function throws an error when:
 - `resource` is missing
 - one or more of the supplied values are not in line with the SDMX specification
 
+### Supported SDMX versions
+
+The function generates queries that are compatible with both the SDMX 2.1 and the SDMX 3.0 specifications.
+
 ## metadata.MetadataDetail
 
 The allowed values for the `detail` property.
